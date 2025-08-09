@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Grass Growing Simulator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #ccffcc;
+    }
+    #grass-container {
+      margin-top: 50px;
+      font-size: 20px;
+    }
+    .blade {
+      display: inline-block;
+      width: 5px;
+      height: 10px;
+      background: green;
+      margin: 1px;
+      animation: grow 1s ease-out forwards;
+    }
+    @keyframes grow {
+      from { height: 10px; }
+      to { height: 50px; }
+    }
+    #log {
+      margin-top: 20px;
+      font-style: italic;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌱 Virtual Grass Growing Simulator</h1>
+  <p>Watch your digital grass grow... slowly... pointlessly... beautifully.</p>
+
+  <div id="grass-container"></div>
+  <div id="log">Initializing grass thoughts...</div>
+
+  <script>
+    const container = document.getElementById("grass-container");
+    const log = document.getElementById("log");
+
+    const sillyUpdates = [
+      "Grass just read a book 📘",
+      "Grass is thinking deep thoughts 🌌",
+      "Grass tried online dating 🌾💔",
+      "Grass filed taxes 🧾",
+      "Grass joined a meditation retreat 🧘",
+      "Grass learned Python 🐍",
+      "Grass is now an influencer 🌿✨",
+      "Grass voted in the grass election 🗳️",
+      "Grass went to space 🚀",
+      "Grass is writing a novel 📓"
+    ];
+
+    function growGrass() {
+      const blade = document.createElement("div");
+      blade.className = "blade";
+      container.appendChild(blade);
+
+      // Occasionally show silly updates
+      if (Math.random() < 0.3) {
+        const randomThought = sillyUpdates[Math.floor(Math.random() * sillyUpdates.length)];
+        log.textContent = randomThought;
+      }
+    }
+
+    // Grass grows every second
+    setInterval(growGrass, 1000);
+  </script>
+</body>
+</html>
